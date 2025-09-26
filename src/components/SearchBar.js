@@ -1,30 +1,3 @@
-// import React, { useState } from "react";
-
-// function SearchBar({ onSearch }) {
-//   const [query, setQuery] = useState("");
-
-//   const handleSubmit = (e) => {
-//     e.preventDefault();
-//     if (query.trim() === "") return;
-//     onSearch(query);
-//   //  setQuery(""); // clear input after search
-//   };
-
-//   return (
-//     <form onSubmit={handleSubmit} className="search-bar">
-//       <input
-//         type="text"
-//         placeholder="Search recipes..."
-//         value={query}
-//         onChange={(e) => setQuery(e.target.value)}
-//       />
-//       <button type="submit">Search</button>
-//     </form>
-//   );
-// }
-
-// export default SearchBar;
-// src/components/SearchBar.js
 import React, { useState } from "react";
 
 function SearchBar({ onSearch }) {
@@ -35,19 +8,52 @@ function SearchBar({ onSearch }) {
       console.log("Searching for:", query);
      if (!query) return; 
     onSearch(query);
-    // setQuery(""); // optional: clear input after search
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ textAlign: "center", margin: "20px 0" }}>
+    <form onSubmit={handleSubmit} style={{ 
+         display: "flex",                
+        justifyContent: "center",       
+        alignItems: "center",          
+        margin: "20px 0",              
+        gap: "10px",
+     }}
+         >
       <input
         type="text"
-        placeholder="Enter ingredient (e.g., chicken)"
+        placeholder="Enter ingredient"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        style={{ padding: "8px", width: "250px" }}
-      />
-      <button type="submit" style={{ padding: "8px 12px", marginLeft: "10px" }}>
+        style={{ 
+            padding: "8px",
+             width: "250px",
+             border: "2px solid #ff4500", 
+          borderRadius: "8px",          
+          outline: "none",              
+          backgroundColor: "#2c2c2c", 
+          color: "white",               
+          fontSize: "16px",             
+          transition: "0.3s ease", 
+            }}
+       />
+      <button
+       type="submit"
+       style={{ 
+        padding: "8px 12px",
+        backgroundColor: "#ff4500",
+          border: "none",
+          borderRadius: "8px",
+          color: "white",
+          fontSize: "16px",
+          fontWeight: "bold",
+          cursor: "pointer",
+          transition: "background 0.3s, transform 0.2s",
+         }}
+         onMouseOver={(e) => (e.target.style.backgroundColor = "#e03e00")}
+        onMouseOut={(e) => (e.target.style.backgroundColor = "#ff4500")}
+        onMouseDown={(e) => (e.target.style.transform = "scale(0.95)")}
+        onMouseUp={(e) => (e.target.style.transform = "scale(1)")}
+         >
         Search
       </button>
     </form>
